@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aneng_dmm"
+version = "0.1.0"
+description = "Python library for Aneng/Zotec/BSIDE Bluetooth Multimeters"
+readme = "README.md"
+authors = [{ name = "Bluetooth-DMM Contributors" }]
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+requires-python = ">=3.7"
+dependencies = [
+    "bleak>=0.14.0",
+]
+
+[project.optional-dependencies]
+mqtt = [
+    "paho-mqtt>=1.5.0",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/ludwich66/Bluetooth-DMM"
+
+[tool.setuptools.packages.find]
+include = ["aneng_dmm*"]

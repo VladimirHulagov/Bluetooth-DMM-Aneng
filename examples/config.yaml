@@ -1,0 +1,29 @@
+# MQTT Logger configuration for Bluetooth DMM
+# Copy this file to your own config and adjust values
+
+mqtt:
+  broker: "mqtt.collaborationism.tech"
+  port: 8883                    # 8883 for TLS, 1883 without TLS
+  username: "lacitis"
+  password: "puPS19_N4"
+  client_id: "dmm-logger"
+  topic_prefix: "dmm"           # messages go to: <prefix>/display, <prefix>/icons, etc.
+  keepalive: 60
+  qos: 1
+  retain: true                  # retain last measurement on broker
+
+  tls:
+    enabled: true
+    # Let's Encrypt CA — standard system path on Debian/Ubuntu
+    ca_certs: "/etc/ssl/certs/ca-certificates.crt"
+    # Client certificate (optional, leave empty if not needed)
+    certfile: ""
+    keyfile: ""
+
+dmm:
+  address: "FC:58:FA:BB:C1:CD"                   # BLE MAC address, e.g. "FC:58:FA:BB:C1:CD" (empty = auto-scan)
+  name: "Bluetooth DMM"         # BLE device name for auto-scan
+  scan_timeout: 20              # seconds to scan for device
+
+logging:
+  level: "INFO"                 # DEBUG, INFO, WARNING, ERROR
